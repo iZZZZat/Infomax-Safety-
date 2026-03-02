@@ -599,6 +599,76 @@
             margin: 8px 0;
         }
 
+        /* COOKIES BANNER STYLES */
+        .cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--navy);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            z-index: 1000;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 2px solid var(--safety-orange);
+            backdrop-filter: blur(5px);
+        }
+
+        .cookie-text {
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1 1 300px;
+        }
+
+        .cookie-text i {
+            color: var(--safety-orange);
+            font-size: 1.5rem;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cookie-btn {
+            background: transparent;
+            border: 2px solid var(--safety-orange);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .cookie-btn.accept {
+            background: var(--safety-orange);
+            border-color: var(--safety-orange);
+            color: var(--navy);
+        }
+
+        .cookie-btn.accept:hover {
+            background: var(--safety-orange-dark);
+            border-color: var(--safety-orange-dark);
+        }
+
+        .cookie-btn:hover {
+            background: rgba(255,107,53,0.2);
+        }
+
         /* МОБИЛЬНАЯ АДАПТАЦИЯ */
         @media screen and (max-width: 768px) {
             .container {
@@ -700,6 +770,24 @@
 
             .policy-page {
                 padding: 30px 20px;
+            }
+
+            .cookie-banner {
+                border-radius: 30px;
+                flex-direction: column;
+                text-align: center;
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                padding: 20px;
+            }
+
+            .cookie-text {
+                justify-content: center;
+            }
+
+            .cookie-buttons {
+                justify-content: center;
             }
         }
 
@@ -1055,6 +1143,18 @@
     </div>
 </section>
 
+<!-- COOKIES BANNER -->
+<div id="cookieBanner" class="cookie-banner">
+    <div class="cookie-text">
+        <i class="fas fa-cookie-bite"></i>
+        <span>We use cookies to improve your experience. By continuing, you agree to our <a href="#" onclick="event.preventDefault(); showPrivacy()" style="color: var(--safety-orange); text-decoration: underline;">Privacy Policy</a>.</span>
+    </div>
+    <div class="cookie-buttons">
+        <button class="cookie-btn" onclick="declineCookies()">Decline</button>
+        <button class="cookie-btn accept" onclick="acceptCookies()">Accept</button>
+    </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
     <div class="container">
@@ -1206,6 +1306,29 @@
         if (event.target == document.getElementById('termsModal')) closeModals();
         if (event.target == document.getElementById('smsModal')) closeModals();
     }
+
+    // COOKIES BANNER FUNCTIONS
+    function acceptCookies() {
+        localStorage.setItem('cookiesAccepted', 'true');
+        document.getElementById('cookieBanner').style.display = 'none';
+        // Здесь можно добавить код для загрузки аналитики и т.д.
+    }
+
+    function declineCookies() {
+        localStorage.setItem('cookiesAccepted', 'false');
+        document.getElementById('cookieBanner').style.display = 'none';
+        // Здесь можно отключить аналитику
+    }
+
+    // Проверяем, показывать ли баннер
+    window.onload = function() {
+        const cookiesAccepted = localStorage.getItem('cookiesAccepted');
+        if (!cookiesAccepted) {
+            document.getElementById('cookieBanner').style.display = 'flex';
+        } else {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+    };
 </script>
 
 <!-- favicon -->
