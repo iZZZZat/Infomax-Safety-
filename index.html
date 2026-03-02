@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Infomax Safety Services – DOT Compliance for Trucking</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1e2b37;
+            line-height: 1.5;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navy & safety orange palette */
+        :root {
+            --navy: #0a2342;
+            --navy-light: #1f3a5f;
+            --safety-orange: #ff6b35;
+            --safety-orange-dark: #e54e1e;
+            --light-gray: #f4f7fc;
+            --white: #ffffff;
+            --text-dark: #1e2b37;
+            --text-muted: #4a5a6e;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section {
+            padding: 60px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-light {
+            background-color: var(--light-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--safety-orange);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.25);
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background-color: var(--safety-orange-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+            box-shadow: none;
+            white-space: normal;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e7ef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+        .logo-text span {
+            color: var(--safety-orange);
+            font-weight: 300;
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--safety-orange);
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+        .nav-cta:hover {
+            background: var(--safety-orange);
+            color: white !important;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 40px 0 60px;
+            background: linear-gradient(135deg, #ffffff 0%, #f4f9ff 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero-subhead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            background: #d9e3f0;
+            border-radius: 20px;
+            height: 280px;
+            background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2670&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+        }
+
+        /* Grids */
+        .benefits-grid, .services-grid, .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px -12px rgba(0, 35, 70, 0.12);
+            border: 1px solid #eef3f9;
+        }
+
+        .benefit-icon {
+            font-size: 2.2rem;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        /* services */
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.08);
+            border: 1px solid #eaeff5;
+        }
+
+        .service-icon {
+            background: var(--navy);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .service-benefits {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .service-benefits li {
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .service-benefits i {
+            color: var(--safety-orange);
+            width: 18px;
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 16px;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .service-link:hover {
+            color: var(--safety-orange);
+        }
+
+        /* steps */
+        .step-item {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 30px;
+            border-left: 6px solid var(--safety-orange);
+            box-shadow: 0 8px 0 #d0ddee;
+        }
+
+        .step-number {
+            background: var(--navy);
+            color: white;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+        }
+
+        /* CTA block */
+        .cta-block {
+            background: var(--navy);
+            border-radius: 30px;
+            padding: 50px 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-block h2 {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .cta-block p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            margin: 15px auto 25px;
+        }
+
+        /* footer */
+        footer {
+            background: var(--navy);
+            color: #dee6f2;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        footer a {
+            color: #cbd5e6;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            margin-bottom: 15px;
+            max-width: 200px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .footer-small {
+            font-size: 0.85rem;
+            border-top: 1px solid #2f4666;
+            margin-top: 40px;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #98a9c7;
+        }
+
+        /* contact form */
+        .contact-mini {
+            background: var(--light-gray);
+            border-radius: 30px;
+            padding: 40px 30px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+            min-width: 200px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cfddee;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        textarea {
+            border-radius: 24px;
+        }
+
+        /* SMS Checkbox */
+        .sms-consent {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255,107,53,0.05);
+            border-radius: 20px;
+            border-left: 4px solid var(--safety-orange);
+        }
+        .sms-consent label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        .sms-consent input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--safety-orange);
+        }
+        .sms-consent a {
+            color: var(--safety-orange);
+            text-decoration: none;
+        }
+        .sms-consent a:hover {
+            text-decoration: underline;
+        }
+
+        .trust-badge {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0 10px;
+        }
+
+        .trust-badge span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+        }
+
+        .location-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        /* About page styles */
+        .about-section {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 30px -10px rgba(0,35,70,0.1);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .about-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 24px;
+        }
+
+        .about-card h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-list {
+            list-style: none;
+        }
+
+        .about-list li {
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .about-list i {
+            color: var(--safety-orange);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .hours-grid {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #cfddee;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .hours-time {
+            color: var(--text-muted);
+        }
+
+        .contact-info-block {
+            background: var(--navy);
+            color: white;
+            padding: 30px;
+            border-radius: 24px;
+            margin-top: 30px;
+        }
+
+        .contact-info-block a {
+            color: var(--safety-orange);
+            text-decoration: none;
+        }
+
+        .contact-info-block a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            min-width: 100px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .telegram-badge {
+            background: #0088cc;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Policy Pages */
+        .policy-page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px -10px rgba(0,35,70,0.15);
+        }
+        .policy-page h2 {
+            margin-bottom: 30px;
+        }
+        .policy-page h3 {
+            margin: 30px 0 15px;
+        }
+        .policy-page p {
+            margin: 15px 0;
+            color: var(--text-muted);
+        }
+        .policy-page ul {
+            margin: 15px 0 15px 30px;
+            color: var(--text-muted);
+        }
+        .policy-page li {
+            margin: 8px 0;
+        }
+
+        /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .header-flex {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            .logo-img {
+                height: 40px;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                background: white;
+                padding: 20px 0;
+                border-top: 1px solid #eee;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                width: 100%;
+                padding: 12px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-image {
+                height: 220px;
+                order: -1;
+            }
+
+            .benefits-grid, .services-grid, .steps-grid, .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .form-group {
+                min-width: 100%;
+            }
+
+            .cta-block {
+                padding: 40px 20px;
+            }
+
+            .cta-block h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .btn {
+                white-space: normal;
+                text-align: center;
+            }
+
+            .about-section {
+                padding: 30px 20px;
+            }
+
+            .hours-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .policy-page {
+                padding: 30px 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .hero-image {
+                height: 180px;
+            }
+            .logo-img {
+                height: 35px;
+                max-width: 120px;
+            }
+            .logo-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MODAL / POPUP для политик (проще чем отдельные страницы) -->
+<div id="privacyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; overflow-y: auto; padding: 20px;">
+    <div style="background: white; max-width: 800px; margin: 40px auto; border-radius: 40px; padding: 40px; position: relative;">
+        <button onclick="closeModals()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--navy);">×</button>
+        <div id="privacyContent"></div>
+    </div>
+</div>
+
+<div id="termsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; overflow-y: auto; padding: 20px;">
+    <div style="background: white; max-width: 800px; margin: 40px auto; border-radius: 40px; padding: 40px; position: relative;">
+        <button onclick="closeModals()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--navy);">×</button>
+        <div id="termsContent"></div>
+    </div>
+</div>
+
+<div id="smsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; overflow-y: auto; padding: 20px;">
+    <div style="background: white; max-width: 800px; margin: 40px auto; border-radius: 40px; padding: 40px; position: relative;">
+        <button onclick="closeModals()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--navy);">×</button>
+        <div id="smsContent"></div>
+    </div>
+</div>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo-area">
+            <img class="logo-img" src="https://i.ibb.co/Z6kvTcdj/photo-2026-01-20-20-34-53.jpg" alt="Infomax Safety Services logo">
+            <span class="logo-text">Infomax <span>Safety</span></span>
+        </div>
+        <div class="menu-icon nav-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="mainNav">
+            <a onclick="closeMenuAndScroll('home')">Home</a>
+            <a onclick="closeMenuAndScroll('about')">About</a>
+            <a onclick="closeMenuAndScroll('howwework')">How we work</a>
+            <a onclick="closeMenuAndScroll('contact')">Contact</a>
+            <a href="tel:+18189409100" class="nav-cta"><i class="fas fa-phone-alt"></i> (818) 940-9100</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO (home section) -->
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div>
+            <h1>Professional Safety & DOT Compliance Support for Trucking Companies</h1>
+            <p class="hero-subhead">We help US carriers reduce CSA scores, pass audits, and sleep better — without the paperwork headache.</p>
+            <a href="#" class="btn" onclick="event.preventDefault(); closeMenuAndScroll('contact')"><i class="fas fa-clipboard-check"></i> Request Consultation</a>
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt" style="color: var(--safety-orange);"></i> Glendale, CA 91206 — serving nationwide
+            </div>
+            <div class="trust-badge">
+                <span><i class="fas fa-shield-alt"></i> FMCSA authorized</span>
+                <span><i class="fas fa-truck"></i> 500+ fleets</span>
+                <span><i class="fas fa-star"></i> 4.9 rating</span>
+            </div>
+        </div>
+        <div class="hero-image" title="truck on highway"></div>
+    </div>
+</section>
+
+<!-- ABOUT US section (полный текст) -->
+<section id="about" class="section">
+    <div class="container">
+        <div class="about-section">
+            <h2>About Infomax Safety Services</h2>
+            <p style="font-size: 1.1rem; margin: 20px 0; color: var(--text-muted);">Infomax Safety Services is a professional safety consulting company dedicated to supporting trucking companies across the United States. Our mission is to help motor carriers operate safely, efficiently, and in full compliance with federal regulations. We specialize in providing practical safety management solutions for small and mid-sized trucking companies that want to improve their safety performance and reduce regulatory risk. Our services are designed to protect your business, your drivers, and your reputation.</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3><i class="fas fa-users" style="color: var(--safety-orange);"></i> Who We Are</h3>
+                    <p>Infomax Safety Services was created to assist trucking companies with the complex requirements of safety compliance and risk management. We understand the challenges carriers face every day — driver behavior, documentation, audits, accidents, and inspections.</p>
+                    <div style="margin-top: 20px;">
+                        <div style="display: flex; gap: 10px; margin: 10px 0;"><i class="fas fa-check-circle" style="color: var(--safety-orange);"></i> Prevent violations before they happen</div>
+                        <div style="display: flex; gap: 10px; margin: 10px 0;"><i class="fas fa-check-circle" style="color: var(--safety-orange);"></i> Build strong safety systems</div>
+                        <div style="display: flex; gap: 10px; margin: 10px 0;"><i class="fas fa-check-circle" style="color: var(--safety-orange);"></i> Support carriers during audits and reviews</div>
+                        <div style="display: flex; gap: 10px; margin: 10px 0;"><i class="fas fa-check-circle" style="color: var(--safety-orange);"></i> Improve driver accountability and awareness</div>
+                    </div>
+                    <p style="margin-top: 20px;">We work as an extension of your company's safety department, helping you maintain strong safety standards without unnecessary complexity.</p>
+                </div>
+                
+                <div class="about-card">
+                    <h3><i class="fas fa-truck" style="color: var(--safety-orange);"></i> What We Do</h3>
+                    <p>We provide professional safety services including:</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-dot-circle"></i> DOT compliance support</li>
+                        <li><i class="fas fa-dot-circle"></i> Driver qualification file management</li>
+                        <li><i class="fas fa-dot-circle"></i> Safety audits and mock audits</li>
+                        <li><i class="fas fa-dot-circle"></i> Accident and incident management</li>
+                        <li><i class="fas fa-dot-circle"></i> CSA score monitoring</li>
+                        <li><i class="fas fa-dot-circle"></i> Safety training and policies</li>
+                        <li><i class="fas fa-dot-circle"></i> Ongoing safety supervision</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Our goal is not only compliance, but long-term safety culture within your company.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0 20px;">
+                <h3>Our Mission</h3>
+                <p style="font-size: 1.1rem; max-width: 800px; margin: 20px auto; color: var(--text-muted);">Our mission is to help trucking companies stay compliant, reduce risk, and operate safely by providing reliable and professional safety management services. We believe safety is not just a requirement — it is a foundation for business success.</p>
+            </div>
+            
+            <!-- Working Hours & Contacts -->
+            <div style="background: var(--navy); border-radius: 30px; padding: 40px; margin-top: 40px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div style="color: white;">
+                        <h3 style="color: white; display: flex; align-items: center; gap: 10px;"><i class="fas fa-clock" style="color: var(--safety-orange);"></i> Working Hours</h3>
+                        <div class="hours-grid">
+                            <div class="hours-item" style="border-bottom-color: #2f4666;"><span class="hours-day" style="color: white;">Monday</span><span class="hours-time" style="color: #cbd5e6;">09:00 am – 06:00 pm</span></div>
+                            <div class="hours-item" style="border-bottom-color: #2f4666;"><span class="hours-day" style="color: white;">Tuesday</span><span class="hours-time" style="color: #cbd5e6;">09:00 am – 06:00 pm</span></div>
+                            <div class="hours-item" style="border-bottom-color: #2f4666;"><span class="hours-day" style="color: white;">Wednesday</span><span class="hours-time" style="color: #cbd5e6;">09:00 am – 06:00 pm</span></div>
+                            <div class="hours-item" style="border-bottom-color: #2f4666;"><span class="hours-day" style="color: white;">Thursday</span><span class="hours-time" style="color: #cbd5e6;">09:00 am – 06:00 pm</span></div>
+                            <div class="hours-item" style="border-bottom-color: #2f4666;"><span class="hours-day" style="color: white;">Friday</span><span class="hours-time" style="color: #cbd5e6;">09:00 am – 06:00 pm</span></div>
+                            <div class="hours-item" style="border-bottom-color: #2f4666;"><span class="hours-day" style="color: white;">Saturday</span><span class="hours-time" style="color: #cbd5e6;">09:00 am – 12:00 pm</span></div>
+                        </div>
+                        <p style="color: var(--safety-orange); margin-top: 20px;"><i class="fas fa-headset"></i> 24/7 consultation available</p>
+                    </div>
+                    
+                    <div style="color: white;">
+                        <h3 style="color: white; display: flex; align-items: center; gap: 10px;"><i class="fas fa-address-card" style="color: var(--safety-orange);"></i> Safety Department</h3>
+                        <div style="margin: 20px 0;">
+                            <div class="contact-row">
+                                <span class="contact-label">Telegram:</span>
+                                <span><a href="https://t.me/safetyleader" class="telegram-badge"><i class="fab fa-telegram"></i> @safetyleader</a></span>
+                            </div>
+                            <div class="contact-row">
+                                <span class="contact-label">Telegram #:</span>
+                                <span><a href="tel:+18189409100" style="color: var(--safety-orange);">(818) 940-9100</a></span>
+                            </div>
+                            <div class="contact-row">
+                                <span class="contact-label">Direct:</span>
+                                <span><a href="tel:+18185728158" style="color: var(--safety-orange);">(818) 572-8158</a> / <a href="tel:+18187930252" style="color: var(--safety-orange);">(818) 793-0252</a></span>
+                            </div>
+                            <div class="contact-row">
+                                <span class="contact-label">Manager:</span>
+                                <span><a href="tel:+18189409100" style="color: var(--safety-orange);">(818) 940-9100</a></span>
+                            </div>
+                        </div>
+                        <p style="color: #cbd5e6;"><i class="fas fa-info-circle"></i> Emergency support available 24/7 — call anytime</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW WE WORK section -->
+<section id="howwework" class="section section-light">
+    <div class="container">
+        <h2>How we work — systematic, not chaotic</h2>
+        <div class="steps-grid">
+            <div class="step-item">
+                <div class="step-number">STEP 01</div>
+                <h3>Company Review</h3>
+                <p>We look at your files, CSA scores, and driver history.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">STEP 02</div>
+                <h3>Safety Analysis</h3>
+                <p>Identify critical gaps and DOT red flags.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">STEP 03</div>
+                <h3>Implementation</h3>
+                <p>We fix files, set up systems, train staff.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">STEP 04</div>
+                <h3>Ongoing Support</h3>
+                <p>Monthly checkups, 24/7 helpline.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES preview (обновленный список) -->
+<section class="section">
+    <div class="container">
+        <h2>Our Safety Services — flat monthly rate</h2>
+        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px;">No surprises, just compliance that works.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Full Safety Management</h3>
+                <p>Complete safety department outsourcing.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> 24/7 safety support</li>
+                    <li><i class="fas fa-check-circle"></i> Complete compliance</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-user-plus"></i></div>
+                <h3>Hiring & Onboarding Process</h3>
+                <p>Full driver qualification & background checks.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> MVR reports</li>
+                    <li><i class="fas fa-check-circle"></i> Clearinghouse queries</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Safety Audit & Compliance Review</h3>
+                <p>Complete audit preparation & review.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> Mock audits</li>
+                    <li><i class="fas fa-check-circle"></i> Gap analysis</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-box"></i></div>
+                <h3>Amazon Compliance Process</h3>
+                <p>Meet Amazon carrier requirements.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> Amazon-specific docs</li>
+                    <li><i class="fas fa-check-circle"></i> Quick approval</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-calculator"></i></div>
+                <h3>IFTA Services</h3>
+                <p>Fuel tax reporting & filing.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> Quarterly filing</li>
+                    <li><i class="fas fa-check-circle"></i> Audit support</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+                <h3>CSA Monitoring</h3>
+                <p>Real-time CSA score tracking.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> Violation alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Score improvement</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-truck-moving"></i></div>
+                <h3>MC Authority Setup</h3>
+                <p>New authority & operating permits.</p>
+                <ul class="service-benefits">
+                    <li><i class="fas fa-check-circle"></i> BOC-3 filing</li>
+                    <li><i class="fas fa-check-circle"></i> UCR registration</li>
+                </ul>
+                <a href="#" class="service-link" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#" class="btn btn-outline" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Get started today <i class="fas fa-chevron-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA block -->
+<section class="section">
+    <div class="container">
+        <div class="cta-block">
+            <h2>Get Safety Support Today</h2>
+            <p>Join 500+ US carriers. First consultation? On us.</p>
+            <a href="#" class="btn" style="background: white; color: var(--navy);" onclick="event.preventDefault(); closeMenuAndScroll('contact')">Request Consultation <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT section -->
+<section id="contact" class="section section-light">
+    <div class="container">
+        <div class="contact-mini">
+            <h2>Request a confidential consultation</h2>
+            <p style="margin-bottom: 25px;">We'll get back within 4 hours.</p>
+            <form action="#" method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="Company name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Contact person *" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email *" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <select>
+                            <option>Fleet size</option>
+                            <option>1-5 trucks</option>
+                            <option>6-20 trucks</option>
+                            <option>21-50 trucks</option>
+                            <option>50+ trucks</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select>
+                            <option>Service needed</option>
+                            <option>Full Safety Management</option>
+                            <option>Hiring & Onboarding</option>
+                            <option>Safety Audit & Compliance Review</option>
+                            <option>Amazon Compliance</option>
+                            <option>IFTA Services</option>
+                            <option>CSA Monitoring</option>
+                            <option>MC Authority Setup</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin: 15px 0;">
+                    <textarea rows="3" placeholder="Tell us about your safety concerns..."></textarea>
+                </div>
+                
+                <!-- SMS Consent Checkbox (ОБЯЗАТЕЛЬНО, не отмечен по умолчанию) -->
+                <div class="sms-consent">
+                    <label>
+                        <input type="checkbox" name="sms_consent">
+                        <span>By checking this box, I consent to receive SMS messages from Infomax Safety Services regarding safety updates, reminders, and service information. Message frequency may vary. Message and data rates may apply. Text STOP to unsubscribe, HELP for assistance. Your phone number and SMS consent will never be shared or sold to third parties or affiliates for marketing purposes. View our <a href="#" onclick="event.preventDefault(); showPrivacy()">Privacy Policy</a> and <a href="#" onclick="event.preventDefault(); showSMS()">SMS Terms</a>.</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Request Consultation</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <img class="footer-logo-img" src="https://i.ibb.co/Z6kvTcdj/photo-2026-01-20-20-34-53.jpg" alt="Infomax Safety Services">
+                <p><i class="fas fa-map-pin"></i> Glendale, CA 91206 (serving nationwide)</p>
+                <p><i class="fas fa-envelope"></i> infomaxconsgroup@gmail.com</p>
+                <p><i class="fas fa-phone-alt"></i> (818) 940-9100</p>
+                <p><i class="fab fa-telegram"></i> @safetyleader</p>
+            </div>
+            <div>
+                <h4 style="color: white;">Company</h4>
+                <p><a onclick="closeMenuAndScroll('about')">About Us</a></p>
+                <p><a onclick="closeMenuAndScroll('howwework')">How We Work</a></p>
+                <p><a href="#">Blog</a></p>
+            </div>
+            <div>
+                <h4 style="color: white;">Services</h4>
+                <p><a onclick="closeMenuAndScroll('contact')">Full Safety Management</a></p>
+                <p><a onclick="closeMenuAndScroll('contact')">Hiring & Onboarding</a></p>
+                <p><a onclick="closeMenuAndScroll('contact')">Safety Audit</a></p>
+                <p><a onclick="closeMenuAndScroll('contact')">Amazon Compliance</a></p>
+                <p><a onclick="closeMenuAndScroll('contact')">IFTA Services</a></p>
+                <p><a onclick="closeMenuAndScroll('contact')">CSA Monitoring</a></p>
+                <p><a onclick="closeMenuAndScroll('contact')">MC Authority</a></p>
+            </div>
+            <div>
+                <h4 style="color: white;">Policies</h4>
+                <p><a href="#" onclick="event.preventDefault(); showPrivacy()">Privacy Policy</a></p>
+                <p><a href="#" onclick="event.preventDefault(); showTerms()">Terms of Service</a></p>
+                <p><a href="#" onclick="event.preventDefault(); showSMS()">SMS Terms & Conditions</a></p>
+            </div>
+        </div>
+        <div class="footer-small">
+            <span>© 2025 Infomax Safety Services LLC — Glendale, CA 91206</span>
+            <span><i class="fas fa-truck"></i> Safety is our language</span>
+        </div>
+    </div>
+</footer>
+
+<!-- mobile menu + scroll script -->
+<script>
+    function toggleMenu() {
+        var nav = document.getElementById('mainNav');
+        nav.classList.toggle('active');
+    }
+
+    function closeMenuAndScroll(sectionId) {
+        var nav = document.getElementById('mainNav');
+        nav.classList.remove('active');
+        var element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // Policy content
+    function showPrivacy() {
+        document.getElementById('privacyContent').innerHTML = `
+            <div class="policy-page">
+                <h2>Privacy Policy</h2>
+                <p>Last updated: March 2025</p>
+                
+                <h3>Information We Collect</h3>
+                <p>We collect information you provide directly to us through forms, phone calls, SMS, and cookies including: name, company name, phone number, email address, IP address, and fleet size information.</p>
+                
+                <h3>How We Use Your Information</h3>
+                <p>We use the information to provide safety consulting services, communicate with you about your account or inquiries, send service updates, and improve our website.</p>
+                
+                <h3>Information Sharing</h3>
+                <p>We do not sell, trade, or rent your personal information to third parties. We may share information with service providers who assist in operating our business (email delivery, SMS providers) under strict confidentiality.</p>
+                
+                <h3>SMS Consent</h3>
+                <p>Your phone number and SMS consent will never be shared or sold to third parties or affiliates for marketing purposes. SMS consent is used solely for service-related communications.</p>
+                
+                <h3>Contact Us</h3>
+                <p>For privacy questions: infomaxconsgroup@gmail.com or (818) 940-9100</p>
+            </div>
+        `;
+        document.getElementById('privacyModal').style.display = 'block';
+    }
+
+    function showTerms() {
+        document.getElementById('termsContent').innerHTML = `
+            <div class="policy-page">
+                <h2>Terms of Service</h2>
+                <p>Last updated: March 2025</p>
+                
+                <h3>Agreement to Terms</h3>
+                <p>By accessing our website or using our services, you agree to be bound by these Terms of Service.</p>
+                
+                <h3>Services Description</h3>
+                <p>Infomax Safety Services provides safety consulting, DOT compliance support, and related services to trucking companies. Service details are outlined in your service agreement.</p>
+                
+                <h3>Payment Terms</h3>
+                <p>Monthly fees are due on the 1st of each month. Late payments may result in service suspension.</p>
+                
+                <h3>Cancellation</h3>
+                <p>You may cancel services with 30 days written notice. No refunds for partial months.</p>
+                
+                <h3>Limitation of Liability</h3>
+                <p>We are not liable for fines, penalties, or lost revenue resulting from regulatory changes or client errors.</p>
+            </div>
+        `;
+        document.getElementById('termsModal').style.display = 'block';
+    }
+
+    function showSMS() {
+        document.getElementById('smsContent').innerHTML = `
+            <div class="policy-page">
+                <h2>SMS Terms & Conditions</h2>
+                <p>Last updated: March 2025</p>
+                
+                <h3>Message Types</h3>
+                <p>You may receive SMS messages regarding: safety reminders, service updates, appointment confirmations, billing notifications, and responses to your inquiries.</p>
+                
+                <h3>Message Frequency</h3>
+                <p>Message frequency may vary (up to 5 messages per week).</p>
+                
+                <h3>Message & Data Rates</h3>
+                <p>Message and data rates may apply. Check with your mobile carrier for details.</p>
+                
+                <h3>How to Subscribe</h3>
+                <p>You consent to receive SMS by checking the consent box on our website forms, through verbal agreement during consultation, or by signing a paper consent form.</p>
+                
+                <h3>How to Unsubscribe</h3>
+                <p>Reply STOP to any message to unsubscribe. You will receive one confirmation message.</p>
+                
+                <h3>How to Get Help</h3>
+                <p>Reply HELP for assistance or contact us at (818) 940-9100.</p>
+                
+                <h3>Privacy</h3>
+                <p>Your phone number and SMS consent will never be shared or sold to third parties or affiliates for marketing purposes.</p>
+            </div>
+        `;
+        document.getElementById('smsModal').style.display = 'block';
+    }
+
+    function closeModals() {
+        document.getElementById('privacyModal').style.display = 'none';
+        document.getElementById('termsModal').style.display = 'none';
+        document.getElementById('smsModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('privacyModal')) closeModals();
+        if (event.target == document.getElementById('termsModal')) closeModals();
+        if (event.target == document.getElementById('smsModal')) closeModals();
+    }
+</script>
+
+<!-- favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚛</text></svg>">
+</body>
+</html>
